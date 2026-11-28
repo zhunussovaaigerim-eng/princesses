@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#2a1a5e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+  <title>Королевство принцесс ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&family=Neucha&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+
+  <header class="topnav" id="topnav">
+    <nav id="navlinks" aria-label="Разделы"></nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="shooting" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+
+    <svg class="castle" viewBox="0 0 900 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="castleG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5d3fa8"/><stop offset="1" stop-color="#3a2575"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#castleG)">
+        <!-- центральная башня -->
+        <rect x="410" y="110" width="80" height="250"/>
+        <polygon points="400,112 450,10 500,112"/>
+        <!-- боковые башни -->
+        <rect x="300" y="170" width="60" height="190"/><polygon points="292,172 330,82 368,172"/>
+        <rect x="540" y="170" width="60" height="190"/><polygon points="532,172 570,82 608,172"/>
+        <rect x="190" y="230" width="52" height="130"/><polygon points="182,232 216,160 250,232"/>
+        <rect x="658" y="230" width="52" height="130"/><polygon points="650,232 684,160 718,232"/>
+        <rect x="80" y="290" width="44" height="70"/><polygon points="73,292 102,236 131,292"/>
+        <rect x="776" y="290" width="44" height="70"/><polygon points="769,292 798,236 827,292"/>
+        <!-- стены -->
+        <rect x="120" y="300" width="700" height="60"/>
+        <rect x="240" y="250" width="440" height="110"/>
+        <!-- зубцы -->
+        <g>
+          <rect x="248" y="238" width="16" height="14"/><rect x="280" y="238" width="16" height="14"/>
+          <rect x="612" y="238" width="16" height="14"/><rect x="644" y="238" width="16" height="14"/>
+        </g>
+      </g>
+      <!-- флажки -->
+      <g fill="#ff8fb7">
+        <polygon points="450,10 450,-14 478,-4"/>
+        <polygon points="330,82 330,60 354,70"/><polygon points="570,82 570,60 594,70"/>
+      </g>
+      <g stroke="#ffd9ec" stroke-width="2"><line x1="450" y1="10" x2="450" y2="-14"/><line x1="330" y1="82" x2="330" y2="60"/><line x1="570" y1="82" x2="570" y2="60"/></g>
+      <!-- светящиеся окошки -->
+      <g fill="#ffe9a6" class="windows">
+        <rect x="442" y="150" width="16" height="26" rx="8"/>
+        <rect x="442" y="210" width="16" height="26" rx="8"/>
+        <rect x="320" y="205" width="12" height="20" rx="6"/>
+        <rect x="560" y="205" width="12" height="20" rx="6"/>
+        <rect x="204" y="262" width="12" height="18" rx="6"/>
+        <rect x="672" y="262" width="12" height="18" rx="6"/>
+        <rect x="92" y="312" width="10" height="16" rx="5"/>
+        <rect x="788" y="312" width="10" height="16" rx="5"/>
+        <path d="M425 360 V318 a25 25 0 0 1 50 0 V360Z"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <p class="kz" id="welcomeKz">Қош келдіңіз!</p>
+      <h1 id="heroTitle">Королевство принцесс</h1>
+      <p class="lead" id="welcomeRu"></p>
+      <div class="stage" id="stage"></div>
+      <p class="tap-hint">✨ нажми на принцессу — она поздоровается</p>
+    </div>
+
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C180,120 320,20 520,60 C720,100 860,10 1060,50 C1220,82 1330,60 1440,40 L1440,120 L0,120Z" fill="#fbf3ff"/>
+    </svg>
+  </section>
+
+  <noscript><p style="padding:2rem;text-align:center">Для этого сайта нужен включённый JavaScript ✨</p></noscript>
+
+  <main id="girls"></main>
+
+  <section class="growth" id="growth"></section>
+
+  <footer class="foot">
+    <p class="kz-small">Сүйемін сендерді! 💜</p>
+    <p>Семейный сайт · только для своих · скрыт от поисковиков</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
