@@ -153,30 +153,19 @@
 
   /* ---------- hero ---------- */
   function renderHero() {
-    $('#welcomeKz').textContent = D.welcomeKz;
-    $('#heroTitle').textContent = D.title;
-    $('#welcomeRu').textContent = D.welcomeRu;
-    const widths = ['clamp(108px,32vw,270px)', 'clamp(100px,30vw,250px)', 'clamp(92px,28vw,230px)'];
-    $('#stage').innerHTML = D.girls.map((g, i) => `
-      <div class="slot" style="${themeStyle(g)}">
-        ${portrait(g, 'hero-p', (i * .45).toFixed(2), widths[i] || widths[2])}
-        <a class="ribbon" href="#${g.id}"><b>${esc(g.name)}</b><small>${ageText(g) || ''}</small></a>
-      </div>`).join('');
-    // звёзды
-    const st = $('#stars'); let h = '';
-    for (let i = 0; i < 90; i++) {
-      const s = Math.random() * 2.6 + .8;
-      h += `<i class="star" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${s}px;height:${s}px;--d:${(2 + Math.random() * 3).toFixed(1)}s;--dl:-${(Math.random() * 4).toFixed(1)}s"></i>`;
+    const kz = $('#welcomeKz'); if (kz) kz.textContent = D.welcomeKz;
+    const t = $('#heroTitle'); if (t) t.textContent = D.title;
+    const w = $('#welcomeRu'); if (w) w.textContent = D.welcomeRu;
+    const bk = $('#bokeh');
+    if (bk && !bk.childElementCount) {
+      const cols = ['#d9c6ff', '#ffd1e3', '#c7f3ec', '#fff0b8'];
+      let h = '';
+      for (let i = 0; i < 14; i++) {
+        const s = 8 + Math.random() * 26;
+        h += `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:${cols[i % 4]};animation-duration:${(18 + Math.random() * 24).toFixed(0)}s;animation-delay:-${(Math.random() * 30).toFixed(0)}s"></i>`;
+      }
+      bk.innerHTML = h;
     }
-    st.innerHTML = h;
-    // пузырьки/блёстки на фоне
-    const bk = $('#bokeh'); h = '';
-    const cols = ['#d9c6ff', '#ffd1e3', '#c7f3ec', '#fff0b8'];
-    for (let i = 0; i < 14; i++) {
-      const s = 8 + Math.random() * 26;
-      h += `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:${cols[i % 4]};animation-duration:${(18 + Math.random() * 24).toFixed(0)}s;animation-delay:-${(Math.random() * 30).toFixed(0)}s"></i>`;
-    }
-    bk.innerHTML = h;
   }
 
   /* ---------- nav ---------- */
