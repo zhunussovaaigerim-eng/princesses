@@ -1,0 +1,145 @@
+{
+  "anisa": {
+    "type": "gown",
+    "skin": "#f1c4a6",
+    "skin_d": "#e0a888",
+    "sleeve": "#d7eccf",
+    "shoe": "#2f9a62",
+    "pant": "#f1c4a6",
+    "wide": 1.0,
+    "head": {
+      "w": 123,
+      "h": 163
+    },
+    "body": {
+      "w": 444,
+      "h": 475
+    },
+    "braid": null,
+    "neck": 0.225,
+    "hem": 0.855
+  },
+  "aisha": {
+    "type": "gown",
+    "skin": "#f1c4a6",
+    "skin_d": "#e0a888",
+    "sleeve": "#d7c4f0",
+    "shoe": "#c9c6e8",
+    "pant": "#f1c4a6",
+    "wide": 1.0,
+    "head": {
+      "w": 142,
+      "h": 156
+    },
+    "body": {
+      "w": 448,
+      "h": 479
+    },
+    "braid": null,
+    "neck": 0.215,
+    "hem": 0.85
+  },
+  "maryam": {
+    "type": "gown",
+    "skin": "#f0c0a0",
+    "skin_d": "#deA080",
+    "sleeve": "#f0b56a",
+    "shoe": "#e09a28",
+    "pant": "#f0c0a0",
+    "wide": 1.0,
+    "head": {
+      "w": 174,
+      "h": 153
+    },
+    "body": {
+      "w": 502,
+      "h": 481
+    },
+    "braid": null,
+    "neck": 0.21,
+    "hem": 0.848
+  },
+  "zlata": {
+    "type": "gown",
+    "skin": "#f3cbb0",
+    "skin_d": "#e2b08e",
+    "sleeve": "#efe3c8",
+    "shoe": "#d4a017",
+    "pant": "#f3cbb0",
+    "wide": 1.15,
+    "head": {
+      "w": 147,
+      "h": 160
+    },
+    "body": {
+      "w": 454,
+      "h": 465
+    },
+    "braid": {
+      "w": 239,
+      "h": 519
+    },
+    "neck": 0.22,
+    "hem": 0.835
+  },
+  "zarina": {
+    "type": "gown",
+    "skin": "#e8b894",
+    "skin_d": "#d09a72",
+    "sleeve": "#1a8f8a",
+    "shoe": "#c9a227",
+    "pant": "#e8b894",
+    "wide": 0.85,
+    "head": {
+      "w": 163,
+      "h": 149
+    },
+    "body": {
+      "w": 345,
+      "h": 493
+    },
+    "braid": null,
+    "neck": 0.205,
+    "hem": 0.86
+  },
+  "elina": {
+    "type": "gown",
+    "skin": "#f1c4a6",
+    "skin_d": "#e0a888",
+    "sleeve": "#d7e6f8",
+    "shoe": "#d4eaf8",
+    "pant": "#f1c4a6",
+    "wide": 0.95,
+    "head": {
+      "w": 106,
+      "h": 156
+    },
+    "body": {
+      "w": 372,
+      "h": 477
+    },
+    "braid": null,
+    "neck": 0.215,
+    "hem": 0.848
+  },
+  "tomiris": {
+    "type": "boots",
+    "skin": "#e8b894",
+    "skin_d": "#d09a72",
+    "sleeve": "#2c4a38",
+    "shoe": "#5a3d28",
+    "pant": "#4a3220",
+    "wide": 0.7,
+    "head": {
+      "w": 154,
+      "h": 142
+    },
+    "body": {
+      "w": 256,
+      "h": 383
+    },
+    "braid": null,
+    "neck": 0.195,
+    "hem": 0.69
+  }
+}

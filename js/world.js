@@ -11,10 +11,10 @@
     { id: 'anisa',   name: 'Аниса',   src: 'images/world/anisa.webp',   color: '#2fae6b', h: 150, family: true },
     { id: 'aisha',   name: 'Аиша',    src: 'images/world/aisha.webp',   color: '#9b5de5', h: 140, family: true },
     { id: 'maryam',  name: 'Марьям',  src: 'images/world/maryam.webp',  color: '#ff8a1f', h: 122, family: true },
-    { id: 'zlata',   name: 'Злата',   src: 'images/world/zlata.webp',   color: '#d4a017', h: 156, wide: true },
-    { id: 'zarina',  name: 'Зарина',  src: 'images/world/zarina.webp',  color: '#1a8f8a', h: 148 },
-    { id: 'elina',   name: 'Элина',   src: 'images/world/elina.webp',   color: '#6ea0d8', h: 150 },
-    { id: 'tomiris', name: 'Томирис', src: 'images/world/tomiris.webp', color: '#3d6b4f', h: 142 }
+    { id: 'zlata',   name: 'Рапунцель',   src: 'images/world/zlata.webp',   color: '#d4a017', h: 156, wide: true },
+    { id: 'zarina',  name: 'Жасмин',  src: 'images/world/zarina.webp',  color: '#1a8f8a', h: 148 },
+    { id: 'elina',   name: 'Эльза',   src: 'images/world/elina.webp',   color: '#6ea0d8', h: 150 },
+    { id: 'tomiris', name: 'Мулан', src: 'images/world/tomiris.webp', color: '#3d6b4f', h: 142 }
   ];
 
   const SEATS = [
@@ -153,6 +153,7 @@
     if (x < 2 || x > 98 || y < 62 && !onPath(x, y) || y > 94) return true;
     return false;
   }
+  function clampGirlY(y) { return Math.max(70, Math.min(83, y)); }
   function steer(x, y, tx, ty, step, allowDoor) {
     let dx = tx - x, dy = ty - y, len = Math.hypot(dx, dy) || 1;
     if (len <= step) return { x: tx, y: ty, arrived: true };
@@ -206,11 +207,12 @@
       el.setAttribute('aria-label', p.name);
       el.style.setProperty('--c', p.color);
       el.style.setProperty('--h', p.h + 'px');
-      el.innerHTML = `<span class="tag">${p.name}</span><img class="sprite" src="${p.src}" alt="" draggable="false">
+      el.innerHTML = `<span class="tag">${p.name}</span>
         <span class="notes" hidden><i>♪</i><i>♫</i><i>♪</i></span>`;
+      const rig = window.PrincessPuppet && PrincessPuppet.mount(el, p.id);
       el.addEventListener('click', ev => { ev.stopPropagation(); toggleSing(p.id); });
       actors.appendChild(el);
-      girls.push({ ...p, el, x: 20 + i * 8, y: 82, tx: 20 + i * 8, ty: 82, face: 1, act: 'walk', job: 'idle' });
+      girls.push({ ...p, el, rig, x: 20 + i * 8, y: 82, tx: 20 + i * 8, ty: 82, face: 1, act: 'walk', job: 'idle', phase: 0, clock: 0 });
     });
 
     const fauna = [
@@ -404,6 +406,27 @@
     g.el.classList.toggle('flip', g.face < 0);
     g.el.classList.toggle('hidden', g.act === 'hidden');
     place(g.el, g.x, g.y);
+    if (snap) poseGirl(g, 0.3, 0, false);
+  }
+
+  function poseAct(g) {
+    if (singing === g.id) return 'singing';
+    if (g.act === 'sit') {
+      const ph = phaseOf(sceneMinutes());
+      return ph === 'breakfast' ? 'eat' : 'sit';
+    }
+    return g.act || 'idle';
+  }
+  function poseGirl(g, dt, distPx, moving) {
+    if (!window.PrincessPuppet || !g.rig) return;
+    const stride = PrincessPuppet.stridePx(g.el, g.id);
+    PrincessPuppet.tick(g, {
+      act: poseAct(g),
+      distPx: distPx || 0,
+      dt: dt || 0,
+      moving: !!moving && poseAct(g) === 'walk',
+      stridePx: stride
+    });
   }
 
   function setPreview(mode) {
@@ -500,8 +523,8 @@
     const ph = phaseOf(sceneMinutes());
     const allow = ph === 'homeward' || ph === 'waking' || ph === 'night';
     girls.forEach(g => {
-      if (singing === g.id) { place(g.el, g.x, g.y); return; }
-      if (g.act === 'hidden' && ph === 'night') return;
+      if (singing === g.id) { place(g.el, g.x, g.y); poseGirl(g, dt, 0, false); return; }
+      if (g.act === 'hidden' && ph === 'night') { poseGirl(g, dt, 0, false); return; }
 
       /* arrived at activity? pick a new stroll target */
       if (g.job === 'stroll' && Math.hypot(g.x - g.tx, g.y - g.ty) < 1) {
@@ -516,13 +539,26 @@
         }
       }
 
-      const speed = (g.job === 'home' ? 7 : 5) * (reduce ? 3 : 1);
-      const step = speed * dt;
-      const r = steer(g.x, g.y, g.tx, g.ty, step, allow);
+      if (g._demo) {
+        if (Math.hypot(g.x - g.tx, g.y - g.ty) < 1.2) {
+          const left = g.tx < 50;
+          g.tx = left ? 88 : 12;
+          g.ty = 86;
+        }
+      }
+      const stage = document.getElementById('wStage');
+      const stride = window.PrincessPuppet ? PrincessPuppet.stridePx(g.el, g.id) : 40;
+      const cadence = (g.job === 'home' || g.job === 'wake' || g._demo) ? 1.4 : 1.22;
+      const stepPct = (stride * cadence * dt) / Math.max(1, (stage && stage.offsetWidth) || 1280) * 100 * (reduce ? 0.3 : 1);
+      const px = g.x, py = g.y;
+      const r = steer(g.x, g.y, g.tx, g.ty, Math.max(0.01, stepPct), allow);
       if (r.x !== g.x) g.face = r.x >= g.x ? 1 : -1;
       g.x = r.x; g.y = r.y;
+      if (!allow) { g.y = clampGirlY(g.y); if (g.ty) g.ty = clampGirlY(g.ty); }
+      const distPx = Math.hypot(g.x - px, g.y - py) / 100 * ((stage && stage.offsetWidth) || 1280);
       if (g.job === 'home' && r.arrived) setAct(g, 'hidden');
       else applyJob(g, ph, false);
+      poseGirl(g, dt, distPx, distPx > 0.25 && g.act === 'walk');
     });
 
     /* breakfast chatter */
@@ -643,6 +679,23 @@
   }
   window.KingdomWorld = {
     setMinutes(m) { overrideMin = m; applyPhase(true); maybeAutopan(phaseOf(m), true); paintClock(); paintSky(); syncTimeButtons(); updateScrollHint(); },
+    demoWalk() {
+      overrideMin = 10 * 60;
+      applyPhase(true);
+      girls.forEach((g, i) => {
+        g._demo = true;
+        g.job = 'stroll';
+        g.act = 'walk';
+        g.x = 10 + i * 10;
+        g.y = 82;
+        g.tx = 90;
+        g.ty = 82;
+        applyJob(g, 'stroll', false);
+      });
+      maybeAutopan('stroll', true);
+      paintClock(); paintSky(); syncTimeButtons();
+    },
+    girls,
     phaseOf, sceneMinutes, almatyParts
   };
 
